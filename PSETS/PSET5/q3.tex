@@ -1,0 +1,95 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{array}
+\usepackage{tikz-cd}
+
+
+\title{MAT1100 Homework 5}
+\author{Aaron Avram}
+\date{November 29 2026}
+
+\begin{document}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{claim}{Claim}
+\newtheorem{corollary}{Corollary}
+
+\maketitle
+
+\begin{align*}
+    \textbf{Question 3}
+\end{align*}
+
+\begin{enumerate}
+    \item[(a)]
+    \begin{proof}
+        First we prove that $(i) \implies (ii)$. If $e_1, \ldots, e_n$
+        is a basis for $R^n$ then $[e_1], \ldots, [e_n]$ is a generating set for $R^n/N$.
+        Thus $R^n/N$ is a finitely generated module over a PID and by the structure theorem.
+        there exists $m \leq n$ such that
+        \[ R/N \cong R^m \oplus \operatorname{Tor}(R^n/N) \cong R^m \]
+        where $\operatorname{Tor}(R^n/N) = 0$ by assumption. Now suppose
+        $v_1, \ldots, v_m \in R^n$ such that $[v_1], \ldots, [v_m]$ is a basis of $R^n/N$.
+        Let $P = \operatorname{Span}_R(v_1, \ldots, v_m)$.
+
+        First we show that $R^n = P + N$. Suppose that $x \in R^n$
+        then there exist $a_1, \ldots, a_m$ such that
+        \[ [x] = a_1[v_1] + \ldots + a_m[v_m] \]
+        which implies that
+        \[ a_1v_1 + \ldots + a_mv_m - x \in N \]
+        hence $R^n = P + N$.
+
+        Now to show that this sum is direct, suppose $y \in P \cap N$ then there exist
+        $b_1, \ldots, b_m$ such that
+        \[ y = b_1v_1 + \ldots + b_mv_m \]
+        now $y \in N$ so $[y] = 0$ and
+        \[ 0 = [y] = b_1[v_1] + \ldots + b_m[v_m] \]
+        and since $[v_1], \ldots, [v_m]$ is a basis this implies that $b_1 = \ldots = b_m = 0$.
+        Thus $y = 0$. So this sum is direct.
+        
+        Next we prove that $(ii) \implies (iii)$. Suppose that $r \in R \setminus \{ 0 \}$
+        and $v \in \mathbb R^n$ such that $rv = 0$. Now $R^n = P \oplus N$
+        so there is $x \in P$ and $y \in N$ such that $v = x + y$ and
+        \[ rv = rx + ry \]
+        since the above sum is direct this implies that $rx = 0$. Now $R^n$ is a free $R$-module
+        so it has no torsion and since $r \neq 0$ this implies that $x = 0$. I.e. $v = y \in N$.
+
+        Finally we prove that $(iii) \implies (i)$. If $m \in R^n$ such that $r[m] = 0$ in $R^n/N$ for $r \in R \setminus \{ 0 \}$
+        then $rm \in N$ and by assumption this forces $m \in N$, i.e. $[m] = 0$. Thus $R^n/N$
+        is torsion free.
+    \end{proof}
+
+    \item[(b)]
+    \begin{proof}
+        First we show that $N$ satisfies $(iii)$. Suppose $p(x, y) \in R$
+        is a non-zero polynomial such that given $(f(x, y), g(x, y)) \in R^2$
+        \[ p(x, y) \cdot (f(x, y), g(x, y)) \in N \]
+        in other words there exists a polynomial $h(x, y) \in R$ such that
+        \begin{align*}
+            p(x, y)f(x, y) &= h(x, y)x \\
+            p(x, y)g(x, y) &= h(x, y)y
+        \end{align*}
+        hence $p(x, y)$ divides $h(x, y)x$ and $h(x, y)y$. Now since
+        $k$ is a field, $k[x, y]$ is a UFD so this implies that $p(x, y)$
+        divides the gcd of $h(x, y)x$ and $h(x, y)y$. Since $x$ and $y$ are irreducible
+        in $R$ this implies that $h(x, y) = \gcd(h(x, y)x, h(x, y)y)$. Thus $\frac{h(x, y)}{p(x, y)} \in R$
+        say it is some polynomial $m(x, y)$ then
+        \[ (f(x, y), g(x, y)) = (m(x, y)x, m(x, y)y) \in N \]
+        as required.
+
+        Now suppose that $P \subseteq R^2$ such that $R^2 = P \oplus N$.
+        Since $R^2$ is a free $R$-module, $P$ is torsion free and
+        \[ R^2/N \cong P \]
+        is then torsion free as well. However given $[(1, 1)] \in R^2/N$ which is clearly non-zero
+        and $xy \neq 0$ in $R$ we have
+        \[ xy[(1, 1)] = [(xy, xy)] = 0 \]
+        hence $R^2/N$ does have torsion and so no such $P$ exists.
+    \end{proof}
+\end{enumerate}
+
+\end{document}
