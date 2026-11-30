@@ -1,0 +1,115 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{array}
+\usepackage{tikz-cd}
+
+
+\title{MAT1100 Homework 4}
+\author{Aaron Avram}
+\date{November 17 2026}
+
+\begin{document}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{claim}{Claim}
+\newtheorem{corollary}{Corollary}
+
+\maketitle
+
+\begin{align*}
+    \textbf{Question 1}
+\end{align*}
+
+\begin{enumerate}
+    \item[(a)]
+    \begin{proof}
+        Define the map:
+        \[ \psi: \hom_R(R/(a), M) \to M[a] \]
+        given by
+        \[ \psi: f \to f([1]) \]
+        first to check that this map actually maps into $M[a]$ not just $M$,
+        note that since $f \in \hom_R(R/(a), M)$ we have
+        \[ af([1]) = f(a \cdot [1]) = f([a]) = 0 \]
+        now to check that $\psi$ is an $R$-linear map
+        \[ \psi(b \cdot f + g) = b \cdot f([1]) + g([1]) = b\psi(f) + \psi(g) \]
+        to see that this is an isomorphism, we can construct an inverse
+        \[ \phi: M[a] \to \hom_R(R/(a), M) \]
+        given by
+        \[ \phi: m \to f_m \]
+        where $f_m(x + (a)) = xm$ this is well defined as
+        \[ (x + r \cdot a)m = xm + ra \cdot m = xm \]
+        clearly $f_m$ is an R-module homomorphism from $R/(a)$ to $M$, now to see that $\phi$
+        is an $R$-module homomorphism
+        \[ f_{b \cdot m + n}([c]) = c(b \cdot m + n) = c \cdot b \cdot m + c \cdot n = b \cdot c \cdot m + c \cdot n = bf_{m}([c]) + f_n([c]) \]
+        now
+        \[ \psi \circ \phi(m)= \psi(f_m) = f_m([1]) = m \]
+        and
+        \[ \Big(\phi \circ \psi(f)\Big)([c]) = \phi(f([1]))([c]) = cf([1]) = f([c]) \]
+        hence
+        \[ \phi \circ \psi(f) = f \]
+        therefore $\psi$ is an isomorphism.
+    \end{proof}
+
+    \item[(b)]
+    \begin{proof}
+        By the previous question it suffices to show that $R/(b)[a] \cong R/(d)$.
+        Consider the map
+        \[ \varphi: R \to R/(b) \]
+        given by
+        \[ \varphi(r) = [\frac{b}{d}r] \]
+        where this is well defined as $d \mid b$ and
+        \[ [\frac{b}{d}(r + kb)] = [\frac{b}{d}r] + [\frac{b}{d}kb] = [\frac{b}{d}r] \]
+        and this is an $R$ linear map as
+        \[ \varphi(cr_1 + r_2) = [\frac{b}{d}(cr_1 + r_2)] = c[\frac{b}{d}r_1] + [\frac{b}{d}r_2] = c\varphi(r_1) + \varphi(r_2) \]
+        now the image of $\varphi$ is $R/(b)[a]$ as if $r \in R$
+        \[ a\varphi(r) = a[\frac{b}{d}r] = \frac{a}{d}[br] = 0 \]
+        and conversely if $x \in R$ such that $[x] \in R/(b)[a]$
+        then $ax = by$ for $y \in R$. Now since
+        $d = \gcd(a, b)$ and $R$ is a PID there exist $s, t \in R$ such that
+        \[ d = sa + tb \]
+        so we have
+        \begin{align*}
+            s \cdot ax &= s \cdot by \\
+            (d - tb) \cdot x &= s \cdot by \\
+            d \cdot x &= b(tx + sy) \\
+            x &= \frac{b}{d}(tx + sy)
+        \end{align*}
+        and therefore
+        \[ f(tx + sy) = [\frac{b}{d}(tx + sy)] = [x] \]
+        hence $f$ is surjective. Now if $y \in R$ such that $[\frac{b}{d}y] = 0$
+        then
+        \[ \frac{b}{d}y = bk \implies y = dk \in (d) \]
+        and clearly taking $r \cdot d \in (d)$
+        \[ [\frac{b}{d}r \cdot d] = [b \cdot r] = 0 \]
+        hence $\ker f = (d)$ and by the first isomorphism theorem
+        \[ R/(d) \cong \hom_R(R/(a), R/(b)) \]
+    \end{proof}
+
+    \item[(c)]
+    \begin{proof}
+        Since abelian groups are $\mathbb Z$ modules we can apply the previous question
+        as
+        \begin{align*}
+            \hom(\mathbb Z/12\mathbb Z \oplus \mathbb Z/18\mathbb Z, \mathbb Z/30\mathbb Z) &\cong \hom(\mathbb Z/12\mathbb Z, \mathbb Z/30\mathbb Z)  \oplus \hom( \mathbb Z/18\mathbb Z, \mathbb Z/30\mathbb Z)  \\
+            &\cong \mathbb Z/6\mathbb Z \oplus \mathbb Z/6\mathbb Z
+        \end{align*}
+        and
+        \[ |\mathbb Z/6\mathbb Z \oplus \mathbb Z/6\mathbb Z| = 6^2 = 36 \]
+        so there are 36 group homomorphisms from $\mathbb Z/12\mathbb Z \oplus \mathbb Z/18\mathbb Z$ to $\mathbb Z/30\mathbb Z$.
+
+        None of them can be surjective as
+        \[ |\mathbb Z/12\mathbb Z \oplus \mathbb Z/18\mathbb Z| = 216 \]
+        and
+        \[ |\mathbb Z/30\mathbb Z| = 30 \]
+        which implies that by the first isomorphism theorem the kernel of such a surjective map $K$
+        is such that
+        \[ \frac{216}{|K|} = 30 \implies 216 = |K| \cdot 30 \]
+        but the left hand side is not divisible by 5 while the right side is, which contradicts Lagrange's theorem.
+    \end{proof}
+\end{enumerate}
+\end{document}
