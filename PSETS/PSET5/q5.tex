@@ -1,0 +1,182 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{array}
+\usepackage{tikz-cd}
+
+
+\title{MAT1100 Homework 5}
+\author{Aaron Avram}
+\date{November 29 2026}
+
+\begin{document}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{claim}{Claim}
+\newtheorem{corollary}{Corollary}
+
+\maketitle
+
+\begin{align*}
+    \textbf{Question 5}
+\end{align*}
+
+\begin{enumerate}
+    \item[(a)]
+    \begin{proof}
+    Since $\mu_T(t) = t^2(t-1)$ the other possible invariant factors of $T$
+    the sum of the degree's of the invariant factors is $5$ and since none of these factors
+    can be units, this degree is at least 1. Thus there are either 3 or 2 invariant factors.
+    If there are 3, then label them $d_1, d_2, d_3$ with $d_3 = \mu_T$.
+    Now this implies that both $d_1$ and $d_2$ are degree 1 polynomials and since $d_1 \mid d_2$
+    this implies that they are the same. Thus either $d_1 = d_2 = t$ or $d_1 = d_2 = t-1$.
+    Call these cases (a) and (b) respectively.
+    If there are two invariant factors $d_1, d_2$ with $d_2 = \mu_T$ then
+    $d_1 = t^2, t(t-1)$. Call these cases (c) and (d).
+
+    Thus (a), (b), (c), (d) correspond to the four distinct classes of operators with minimal polynomial $\mu_T$.
+
+    The block corresponding to $\mu_T(t)$ is of the form
+    \[ \begin{bmatrix}
+        0 & 0 & 0 \\
+        1 & 0 & 0 \\
+        0 & 1 & 1 \\
+    \end{bmatrix} \]
+
+    Now in case (a), $d_1, d_2$ have single element blocks and
+    in $k[t]/(t)$, $t \cdot \overline{1} = 0$. Thus any $T$ in this class has rational canonical form:
+    \[ \begin{bmatrix}
+        0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 1 & 0 & 0 \\
+        0 & 0 & 0 & 1 & 1 \\
+    \end{bmatrix} \]
+    in case (b), $d_1, d_2$ have single element blocks and in $k[t]/(t-1)$
+    \[ t \cdot \overline{1} = \overline{1} + \overline{t - 1} = \overline{1} \]
+    therefore any $T$ in this class has rational canonical form
+    \[ \begin{bmatrix}
+        1 & 0 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 1 & 0 & 0 \\
+        0 & 0 & 0 & 1 & 1 \\
+    \end{bmatrix} \]
+
+    in case $(c)$, $d_1 = t^2$ which corresponds to a 2x2 companian matrix
+    \[ \begin{bmatrix}
+        0 & 0 \\
+        1 & 0 \\
+    \end{bmatrix} \]
+    so any $T$ in this class has rational canonical form:
+    \[ \begin{bmatrix}
+        0 & 0 & 0 & 0 & 0 \\
+        1 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 1 & 0 & 0 \\
+        0 & 0 & 0 & 1 & 1 \\
+    \end{bmatrix} \]
+
+    and finally in case $(c)$, $d_1 = t(t-1) = t^2 - t$ corresponds to a 2x2 companian matrix
+    \[ \begin{bmatrix}
+        0 & 0 \\
+        1 & 1
+    \end{bmatrix} \]
+    so any $T$ in this class has rational canonical form:
+    \[ \begin{bmatrix}
+        0 & 0 & 0 & 0 & 0 \\
+        1 & 1 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 1 & 0 & 0 \\
+        0 & 0 & 0 & 1 & 1 \\
+    \end{bmatrix} \]
+    \end{proof}
+
+    \item[(b)]
+    \begin{proof}
+    It suffices to compute the quantities on the rational canonical forms.
+
+    In case (a) the rational canonical form is
+    \[ A = \begin{bmatrix}
+    0 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 1 & 0 & 0 \\
+    0 & 0 & 0 & 1 & 1 \\
+    \end{bmatrix} \]
+    clearly $\operatorname{rank}(A) = 2$ and so $\dim \ker A = 3$.
+    Now
+    \[ A - I = \begin{bmatrix}
+    -1 & 0 & 0 & 0 & 0 \\
+    0 & -1 & 0 & 0 & 0 \\
+    0 & 0 & -1 & 0 & 0 \\
+    0 & 0 & 1 & -1 & 0 \\
+    0 & 0 & 0 & 1 & 0 \\
+    \end{bmatrix} \]
+    and clearly $\operatorname{rank}(A - I) = 4$ so $\dim \ker (A - I) = 1$.
+
+    In case (b) the rational canonical form is
+    \[ A = \begin{bmatrix}
+    1 & 0 & 0 & 0 & 0 \\
+    0 & 1 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 1 & 0 & 0 \\
+    0 & 0 & 0 & 1 & 1 \\
+    \end{bmatrix} \]
+    clearly $\operatorname{rank}(A) = 4$ and so $\dim \ker A = 1$.
+    Now
+    \[ A - I = \begin{bmatrix}
+    0 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 0 & 0 \\
+    0 & 0 & -1 & 0 & 0 \\
+    0 & 0 & 1 & -1 & 0 \\
+    0 & 0 & 0 & 1 & 0 \\
+    \end{bmatrix} \]
+    and clearly $\operatorname{rank}(A - I) = 3$ so $\dim \ker (A - I) = 2$.
+
+    In case (c) the rational canonical form is
+    \[ A = \begin{bmatrix}
+    0 & 0 & 0 & 0 & 0 \\
+    1 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 1 & 0 & 0 \\
+    0 & 0 & 0 & 1 & 1 \\
+    \end{bmatrix} \]
+    clearly $\operatorname{rank}(A) = 3$ and so $\dim \ker A = 2$.
+    Now
+    \[ A - I = \begin{bmatrix}
+    -1 & 0 & 0 & 0 & 0 \\
+    1 & -1 & 0 & 0 & 0 \\
+    0 & 0 & -1 & 0 & 0 \\
+    0 & 0 & 1 & -1 & 0 \\
+    0 & 0 & 0 & 1 & 0 \\
+    \end{bmatrix} \]
+    and clearly $\operatorname{rank}(A - I) = 4$ so $\dim \ker (A - I) = 1$.
+
+    In case (d) the rational canonical form is
+    \[ A = \begin{bmatrix}
+    0 & 0 & 0 & 0 & 0 \\
+    1 & 1 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 1 & 0 & 0 \\
+    0 & 0 & 0 & 1 & 1 \\
+    \end{bmatrix} \]
+    clearly $\operatorname{rank}(A) = 3$ and so $\dim \ker A = 2$.
+    Now
+    \[ A - I = \begin{bmatrix}
+    -1 & 0 & 0 & 0 & 0 \\
+    1 & 0 & 0 & 0 & 0 \\
+    0 & 0 & -1 & 0 & 0 \\
+    0 & 0 & 1 & -1 & 0 \\
+    0 & 0 & 0 & 1 & 0 \\
+    \end{bmatrix} \]
+    and clearly $\operatorname{rank}(A - I) = 3$ so $\dim \ker (A - I) = 2$.
+
+    Thus the class $T$ is a member of is uniquely determined by $\dim \ker T$ and $\dim \ker (T - I)$.
+    \end{proof}
+\end{enumerate}
+\end{document}
