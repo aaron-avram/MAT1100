@@ -1,0 +1,127 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{array}
+\usepackage{tikz-cd}
+
+
+\title{MAT1100 Homework 5}
+\author{Aaron Avram}
+\date{November 29 2026}
+
+\begin{document}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{claim}{Claim}
+\newtheorem{corollary}{Corollary}
+
+\maketitle
+
+\begin{align*}
+    \textbf{Question 4}
+\end{align*}
+
+\begin{enumerate}
+    \item[(a)]
+    \begin{proof}
+        By the first isomorphism theorem
+        \[ \mathbb Z^2/ \ker T \cong \operatorname{im} T \]
+        and $\operatorname{im} T$ is torsion free as it is a submodule of $\mathbb Z^2$
+        which implies that $\operatorname{im} T$ is the complement of $\ker T$ and
+        \[ \mathbb Z^2 = \ker T \oplus \operatorname{im} T \]
+        now since $T \neq 0$ and $\ker T \neq 0$ we must have that $\ker T$ and $\operatorname{im} T$
+        are both cyclic $\mathbb Z$-modules. Thus there exist $v, w \in \mathbb Z^2$ unique up to units
+        such that $\ker T = \mathbb Z v$ and $\operatorname{im} T = \mathbb Z w$. Thus $v, w$
+        is a basis of $\mathbb Z^2$. Now $Tw \in \ker T$ as $T^2 = 0$ so there exists $m \in \mathbb Z$
+        such that $Tw = mv$. Clearly $m$ is unique up to units as both $v$ and $w$ are.
+        Now if $m < 0$ we can replace $w$ with $-w$ so that without loss of generality $m > 0$.
+        Then in this basis $T$ is represented by the matrix
+        \[ A_m = \begin{bmatrix}
+            0 & m \\
+            0 & 0
+        \end{bmatrix} \]
+        where $m$ is the unique positive integer with this property.
+    \end{proof}
+
+    \item[(b)]
+    \begin{proof}
+        $A_m$ and $A_n$ are similar over $\mathbb Q$ for any $m, n > 0$.
+        Consider
+        \[ P = \begin{bmatrix}
+            \frac{n}{m} & 0 \\
+            0 & 1
+        \end{bmatrix} \]
+        this has determinant $\frac{n}{m} \neq 0$ so it is invertible and has inverse
+        \[ P^{-1} = \begin{bmatrix}
+            \frac{m}{n} & 0 \\
+            0 & 1
+        \end{bmatrix} \]
+        and
+        \begin{align*} 
+        PA_mP^{-1} &= \begin{bmatrix}
+            \frac{n}{m} & 0 \\
+            0 & 1
+        \end{bmatrix} \cdot \begin{bmatrix}
+            0 & m \\
+            0 & 0
+        \end{bmatrix} \cdot
+        \begin{bmatrix}
+            \frac{m}{n} & 0 \\
+            0 & 1
+        \end{bmatrix} \\
+        &= \begin{bmatrix}
+            0 & n \\
+            0 & 0 \\
+        \end{bmatrix} \cdot
+        \begin{bmatrix}
+            \frac{m}{n} & 0 \\
+            0 & 1 \\
+        \end{bmatrix} \\
+        &= \begin{bmatrix}
+            0 & n \\
+            0 & 0
+        \end{bmatrix} \\
+        &= A_n
+        \end{align*}
+
+        Now over $\mathbb F_p$, $A_m$ and $A_n$ in two cases:
+        One if $m, n \neq 0 \mod p$. Then $m$, $n$ are invertible over $\mathbb F_p$
+        and $P$ as defined above is also invertible.
+
+        Second case is when $n = m = 0 \mod p$ in which case both are the zero matrix and so clearly similar.
+
+        Now to show that this is exactly when $A_m$ and $A_n$ are similar, suppose
+        that $m = 0 \mod p$ and $n \neq 0 \mod p$ (the case $n = 0 \mod p$ and $m \neq 0 \mod p$ is symmetric).
+        Then
+        \[ \overline{A_m} = 0 \]
+        and now if any matrix $B$ is similar to $0$ then there is invertible $P$ such that
+        \[ B = P0P^{-1} = 0 \]
+        thus the only matrix similar to the zero matrix is itself. Now since $\overline{A_n} \neq 0$
+        this implies it is not similar to $\overline{A_m}$.
+
+        In other words, $A_n$ and $A_m$ are similar over $\mathbb F_p$ precisely when
+        $n$ and $m$ are both divisible by $p$ or neither are.
+    \end{proof}
+
+    \item[(c)]
+    \begin{proof}
+        $A_m$ and $A_n$ are similar over $\mathbb Q$ and $\mathbb F_p$ for all $p$
+        if $m$ and $n$ the primes that divide $m$ are exactly those that divide $n$.
+        As by the previous question this implies that $A_m$ and $A_n$ are similar over $\mathbb F_p$
+        for every $p$ and they are always similar over $\mathbb Q$.
+
+        However $A_m$ and $A_n$ are never similar over $\mathbb Z/p^r\mathbb Z$ for all $p$ and $r > 0$
+        unless $m = n$. Consider $m \neq n$ and without loss of generality $m > n$,
+        then they have different prime factorizations and so there exists a prime $p$
+        and a natural number $r > 0$ such that $p^r \mid m$ and $p^r \nmid n$.
+        Then if $R = \mathbb Z/p^r\mathbb Z$, $A_m = 0$ mod $R$ and $A_n \neq 0$ mod $R$
+        so they cannot be similar over $R$.
+
+    \end{proof}
+\end{enumerate}
+
+\end{document}
