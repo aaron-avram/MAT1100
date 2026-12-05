@@ -29,16 +29,16 @@
     \item[(a)]
     \begin{proof}
         Define the map:
-        \[ \psi: \hom_R(R/(a), M) \to M[a] \]
+        \[ \psi: \operatorname{Hom}_R(R/(a), M) \to M[a] \]
         given by
         \[ \psi: f \to f([1]) \]
         first to check that this map actually maps into $M[a]$ not just $M$,
-        note that since $f \in \hom_R(R/(a), M)$ we have
+        note that since $f \in \operatorname{Hom}_R(R/(a), M)$ we have
         \[ af([1]) = f(a \cdot [1]) = f([a]) = 0 \]
         now to check that $\psi$ is an $R$-linear map
         \[ \psi(b \cdot f + g) = b \cdot f([1]) + g([1]) = b\psi(f) + \psi(g) \]
         to see that this is an isomorphism, we can construct an inverse
-        \[ \phi: M[a] \to \hom_R(R/(a), M) \]
+        \[ \phi: M[a] \to \operatorname{Hom}_R(R/(a), M) \]
         given by
         \[ \phi: m \to f_m \]
         where $f_m(x + (a)) = xm$ this is well defined as
@@ -62,7 +62,7 @@
         \[ \varphi: R \to R/(b) \]
         given by
         \[ \varphi(r) = [\frac{b}{d}r] \]
-        where this is well defined as $d \mid b$ and
+        where this is well defined as $d \mid b$ and $d \neq 0$ as $R$ is a domain.
         \[ [\frac{b}{d}(r + kb)] = [\frac{b}{d}r] + [\frac{b}{d}kb] = [\frac{b}{d}r] \]
         and this is an $R$ linear map as
         \[ \varphi(cr_1 + r_2) = [\frac{b}{d}(cr_1 + r_2)] = c[\frac{b}{d}r_1] + [\frac{b}{d}r_2] = c\varphi(r_1) + \varphi(r_2) \]
@@ -87,7 +87,7 @@
         and clearly taking $r \cdot d \in (d)$
         \[ [\frac{b}{d}r \cdot d] = [b \cdot r] = 0 \]
         hence $\ker f = (d)$ and by the first isomorphism theorem
-        \[ R/(d) \cong \hom_R(R/(a), R/(b)) \]
+        \[ R/(d) \cong \operatorname{Hom}_R(R/(a), R/(b)) \]
     \end{proof}
 
     \item[(c)]
@@ -95,7 +95,7 @@
         Since abelian groups are $\mathbb Z$ modules we can apply the previous question
         as
         \begin{align*}
-            \hom(\mathbb Z/12\mathbb Z \oplus \mathbb Z/18\mathbb Z, \mathbb Z/30\mathbb Z) &\cong \hom(\mathbb Z/12\mathbb Z, \mathbb Z/30\mathbb Z)  \oplus \hom( \mathbb Z/18\mathbb Z, \mathbb Z/30\mathbb Z)  \\
+            \operatorname{Hom}(\mathbb Z/12\mathbb Z \oplus \mathbb Z/18\mathbb Z, \mathbb Z/30\mathbb Z) &\cong \operatorname{Hom}(\mathbb Z/12\mathbb Z, \mathbb Z/30\mathbb Z)  \oplus \operatorname{Hom}( \mathbb Z/18\mathbb Z, \mathbb Z/30\mathbb Z)  \\
             &\cong \mathbb Z/6\mathbb Z \oplus \mathbb Z/6\mathbb Z
         \end{align*}
         and
@@ -109,7 +109,7 @@
         which implies that by the first isomorphism theorem the kernel of such a surjective map $K$
         is such that
         \[ \frac{216}{|K|} = 30 \implies 216 = |K| \cdot 30 \]
-        but the left hand side is not divisible by 5 while the right side is, which contradicts Lagrange's theorem.
+        but the left hand side is not divisible by 5 while the right side is, which is impossible.
     \end{proof}
 \end{enumerate}
 \end{document}
