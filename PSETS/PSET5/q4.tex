@@ -31,20 +31,34 @@
         By the first isomorphism theorem
         \[ \mathbb Z^2/ \ker T \cong \operatorname{im} T \]
         and $\operatorname{im} T$ is torsion free as it is a submodule of $\mathbb Z^2$
-        which implies that $\operatorname{im} T$ is the complement of $\ker T$ and
-        \[ \mathbb Z^2 = \ker T \oplus \operatorname{im} T \]
-        now since $T \neq 0$ and $\ker T \neq 0$ we must have that $\ker T$ and $\operatorname{im} T$
-        are both cyclic $\mathbb Z$-modules. Thus there exist $v, w \in \mathbb Z^2$ unique up to units
-        such that $\ker T = \mathbb Z v$ and $\operatorname{im} T = \mathbb Z w$. Thus $v, w$
-        is a basis of $\mathbb Z^2$. Now $Tw \in \ker T$ as $T^2 = 0$ so there exists $m \in \mathbb Z$
-        such that $Tw = mv$. Clearly $m$ is unique up to units as both $v$ and $w$ are.
+        which implies that $\ker T$ has a complement $P$ and
+        \[ \mathbb Z^2 = \ker T \oplus P \]
+        now since $T^2 = 0$ any vector in the image of $T$ must be in the kernel
+        and since $T$ is not the zero map, this implies that the image and hence the kernel is non-trivial.
+        Now since $T \neq 0$ and $\ker T \neq 0$ we must have that the rank of $\ker T$ is 1 since rank is additive this implies that $P$
+        also has rank 1. This means that both modules are cyclic. Thus there exist $v, w \in \mathbb Z^2$ such that
+        such that $\ker T = \mathbb Z v$ and $P = \mathbb Z w$. Thus $v, w$
+        is a basis of $\mathbb Z^2$. Now $Tw \in \operatorname{im} T \subseteq \ker T$ as $T^2 = 0$ so there exists $m \in \mathbb Z$
+        such that $Tw = mv$. Note that $m \neq 0$ as if it were $0$ this would imply that $w \in \ker T$ which violates the directness of the above sum. Now I claim that $mv$ is a basis of $\operatorname{im} T$
+        as if $x \in \operatorname{im } T$ then $x = Ty$ for $y \in \mathbb Z^2$. There exist $a, b \in \mathbb Z$ such that $y = av + bw$
+        then applying $T$ implies that
+        \[ x = bTw = b \cdot mv \]
+        this implies that $\operatorname{im } T = m \cdot \ker T$
+
         Now if $m < 0$ we can replace $w$ with $-w$ so that without loss of generality $m > 0$.
-        Then in this basis $T$ is represented by the matrix
+        Then in the ordered basis $\{ v, w \}$ $T$ is represented by the matrix
         \[ A_m = \begin{bmatrix}
             0 & m \\
             0 & 0
         \end{bmatrix} \]
-        where $m$ is the unique positive integer with this property.
+        now since $\operatorname{im } T = m \cdot \ker T$ and $\ker T$ is isomorphic to $\mathbb Z$
+        via the $\mathbb Z$-linear map $v \mapsto 1$ this implies that under this map $\operatorname{im} T \mapsto (m)$.
+        Thus
+        \[ \ker T / \operatorname{im} T \cong \mathbb Z / m\mathbb Z \]
+        and since this depends only on $T$ not on the basis of $\mathbb Z^2$ if $T$ could be represented by some other $A_{m'}$
+        this would imply
+        \[ \mathbb Z/ m\mathbb Z \cong \mathbb Z/ m' \mathbb Z \]
+        and since $m, m' > 0$ this forces $m = m'$.
     \end{proof}
 
     \item[(b)]
@@ -110,17 +124,17 @@
     \item[(c)]
     \begin{proof}
         $A_m$ and $A_n$ are similar over $\mathbb Q$ and $\mathbb F_p$ for all $p$
-        if $m$ and $n$ the primes that divide $m$ are exactly those that divide $n$.
-        As by the previous question this implies that $A_m$ and $A_n$ are similar over $\mathbb F_p$
+        if the primes that divide $m$ are exactly those that divide $n$.
+        The previous question then implies that $A_m$ and $A_n$ are similar over $\mathbb F_p$
         for every $p$ and they are always similar over $\mathbb Q$.
 
         However $A_m$ and $A_n$ are never similar over $\mathbb Z/p^r\mathbb Z$ for all $p$ and $r > 0$
-        unless $m = n$. Consider $m \neq n$ and without loss of generality $m > n$,
-        then they have different prime factorizations and so there exists a prime $p$
-        and a natural number $r > 0$ such that $p^r \mid m$ and $p^r \nmid n$.
-        Then if $R = \mathbb Z/p^r\mathbb Z$, $A_m = 0$ mod $R$ and $A_n \neq 0$ mod $R$
+        unless $m = n$. Consider $m \neq n$, then there exists a prime $p$ such that the power of $p$
+        in the factorizations of $m$ and $n$ is different. Without loss of generality suppose the power of $p$
+        in the factorization of $m$ is greater than that appearing in $n$. Call this power $r$,
+        then $p^r \mid m$ and $p^r \nmid n$.
+        Now if $R = \mathbb Z/p^r\mathbb Z$, $A_m = 0$ as a matrix over $R$ and $A_n \neq 0$ as a matrix over $R$
         so they cannot be similar over $R$.
-
     \end{proof}
 \end{enumerate}
 
