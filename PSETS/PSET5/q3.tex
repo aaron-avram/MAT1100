@@ -32,7 +32,7 @@
         is a basis for $R^n$ then $[e_1], \ldots, [e_n]$ is a generating set for $R^n/N$.
         Thus $R^n/N$ is a finitely generated module over a PID and by the structure theorem.
         there exists $m \leq n$ such that
-        \[ R/N \cong R^m \oplus \operatorname{Tor}(R^n/N) \cong R^m \]
+        \[ R^n/N \cong R^m \oplus \operatorname{Tor}(R^n/N) \cong R^m \]
         where $\operatorname{Tor}(R^n/N) = 0$ by assumption. Now suppose
         $v_1, \ldots, v_m \in R^n$ such that $[v_1], \ldots, [v_m]$ is a basis of $R^n/N$.
         Let $P = \operatorname{Span}_R(v_1, \ldots, v_m)$.
@@ -53,10 +53,12 @@
         Thus $y = 0$. So this sum is direct.
         
         Next we prove that $(ii) \implies (iii)$. Suppose that $r \in R \setminus \{ 0 \}$
-        and $v \in \mathbb R^n$ such that $rv = 0$. Now $R^n = P \oplus N$
+        and $v \in R^n$ such that $rv \in N$. Now $R^n = P \oplus N$
         so there is $x \in P$ and $y \in N$ such that $v = x + y$ and
         \[ rv = rx + ry \]
-        since the above sum is direct this implies that $rx = 0$. Now $R^n$ is a free $R$-module
+        hence
+        \[ rx = rv - ry \in N \]
+        since the above sum is direct this implies that $rx = 0$. Now $R^n$ is a free $R$-module and $R$ is a domain
         so it has no torsion and since $r \neq 0$ this implies that $x = 0$. I.e. $v = y \in N$.
 
         Finally we prove that $(iii) \implies (i)$. If $m \in R^n$ such that $r[m] = 0$ in $R^n/N$ for $r \in R \setminus \{ 0 \}$
@@ -77,18 +79,30 @@
         hence $p(x, y)$ divides $h(x, y)x$ and $h(x, y)y$. Now since
         $k$ is a field, $k[x, y]$ is a UFD so this implies that $p(x, y)$
         divides the gcd of $h(x, y)x$ and $h(x, y)y$. Since $x$ and $y$ are irreducible
-        in $R$ this implies that $h(x, y) = \gcd(h(x, y)x, h(x, y)y)$. Thus $\frac{h(x, y)}{p(x, y)} \in R$
-        say it is some polynomial $m(x, y)$ then
+        and non-associate in $R$ this implies that $h(x, y) = \gcd(h(x, y)x, h(x, y)y)$. Thus $\frac{h(x, y)}{p(x, y)} \in R$
+        say it is some polynomial $m(x, y)$ then we have
+        \begin{align*}
+            p(x, y)f(x, y) &= p(x, y)m(x, y)x \\
+            p(x, y)g(x, y) &= p(x, y)m(x, y)y
+        \end{align*}
+        since $p(x, y) \neq 0$ and $R$ is a domain we can apply cancellation to find that
         \[ (f(x, y), g(x, y)) = (m(x, y)x, m(x, y)y) \in N \]
         as required.
 
         Now suppose that $P \subseteq R^2$ such that $R^2 = P \oplus N$.
-        Since $R^2$ is a free $R$-module, $P$ is torsion free and
-        \[ R^2/N \cong P \]
-        is then torsion free as well. However given $[(1, 1)] \in R^2/N$ which is clearly non-zero
-        and $xy \neq 0$ in $R$ we have
-        \[ xy[(1, 1)] = [(xy, xy)] = 0 \]
-        hence $R^2/N$ does have torsion and so no such $P$ exists.
+        This means that we can define the projection $R^2 \to N$ and this
+        an R-linear map. Now $N \cong R$ as $R$-modules via the map from $N$ to $R$
+        \[ \varphi: r \cdot (x, y) \mapsto r \]
+        now composing with the projection we get an $R$-linear map $\psi: R^2 \to R$
+        such that
+        \[ \psi(x, y) = 1 \]
+        but now
+        \[ \psi(x, y) = \psi(x, 0) + \psi(0, y) = x\psi(1, 0) + y\psi(0, 1) = 1 \]
+        but then evaluating at $x = 0$, if we let $p(y)$ be $\psi(0, 1)$ at $x = 0$
+        this implies
+        \[ y \cdot p(y) = 1 \]
+        which would imply that $y$ is a unit in $k[y]$ which is a contradiction. Hence no such $P$ exists.
+        
     \end{proof}
 \end{enumerate}
 
